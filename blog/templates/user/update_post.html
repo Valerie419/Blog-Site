@@ -1,0 +1,101 @@
+{% extends "user/base.html" %}
+{% block body %}
+
+ <!-- ============================================================== -->
+        <!-- Start Page Content here -->
+        <!-- ============================================================== -->
+
+        <div class="content-page">
+            <div class="content">
+
+                <!-- Start Content-->
+                <div class="container-fluid">
+
+                    <!-- start page title -->
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="profile-bg-picture"
+                                style="background-image:url('/static/user/images/bg-profile.jpg')">
+                                <span class="picture-bg-overlay"></span>
+                                <!-- overlay -->
+                            </div>
+                        </div>
+                    </div>
+                    <!-- end row -->
+
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="card p-0">
+                                <div class="card-body p-0">
+                                    <div class="profile-content">
+                                        <ul class="nav nav-underline nav-justified gap-0">
+                                            <li class="nav-item"><a class="nav-link" data-bs-toggle="tab"
+                                                    data-bs-target="#edit-profile" type="button" role="tab"
+                                                    aria-controls="home" aria-selected="true"
+                                                    href="#edit-profile">Update Post Page</a></li>
+                                        </ul>
+
+                                        <div class="m-0 p-4">
+
+                                            <!-- settings -->
+                                            <div id="edit-profile" class="tab-pane">
+                                                <div class="user-profile-content">
+
+                                                    
+                                                    <form method="post" enctype="multipart/form-data">
+                                                        {% csrf_token %}
+                                                        <div class="row row-cols-sm-2 row-cols-1">
+                                                            <div class="mb-2">
+                                                                <label class="form-label" for="title">Title</label>
+                                                                <input type="text" placeholder= "Enter Title of Post"
+                                                                    class="form-control" name="title" value="{{post.title}}">
+                                                            </div>
+                                                            <div class="mb-3">
+                                                                <label class="form-label" for="Email">Category</label>
+                                                                <select name="category" id="" class="form-control">
+                                                                    <option value="{{post.category.id}}" selected>{{post.category.name}}</option>
+                                                                    {% for category in categories  %}
+                                                                    <option value="{{ category.id }}">{{ category.name }}</option>
+                                                                    {% endfor %}
+                                                                </select>
+                                                            </div>
+                                                            <div class="mb-3">
+                                                                <label class="form-label" for="web-url">Image - Leave blank if you don't want to update the image</label>
+                                                                <input type="file" placeholder="Choose Post Image"
+                                                                    id="web-url" class="form-control"  name= "image">
+                                                                    {% if post.image %}
+                                                                        {% comment %} <span>{{post.image.url}}</span> {% endcomment %}
+                                                                        <img src="{{post.image.url}}" alt="Current Image" style="max-width: 100px; margin:10px">
+                                                                    {% endif %}
+                                                            </div>
+                                                            
+                                                            <div class="col-sm-12 mb-3">
+                                                                <label class="form-label" for="Content">Post Content</label>
+                                                                <textarea style="height: 125px;" id="AboutMe" name= "content" placeholder= "Enter Your Blog Content"
+                                                                    class="form-control">{{post.content}}</textarea>
+                                                            </div>
+                                                        </div>
+                                                        <button class="btn btn-primary" type="submit"><i
+                                                                class="ri-save-line me-1 fs-16 lh-1"></i> Update</button>
+                                                    </form>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- end page title -->
+
+                </div>
+                <!-- end row -->
+
+            </div>
+            <!-- container -->
+
+        </div>
+        <!-- content -->
+
+{% endblock body %}

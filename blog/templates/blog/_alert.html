@@ -1,0 +1,25 @@
+<style>
+    .alert-container{
+        position: fixed;
+        width: 100%;
+        top : 50px;
+        right: 50px;
+        z-index: 99999999;
+        max-width: 500px;
+    }
+    .alert-container > .alert{
+        width: 100%; !important
+    }
+</style>
+
+<div class="alert-container">
+{% for message in messages %}
+<div class="alert alert-{% if message.tags == 'error' %}danger{% elif message.tags == success %}success
+{% elif message.tags == warning %}warning{% elif message.tags == info %}info{% else %}primary{% endif %} alert-dismissible 
+ border-0 fade show" role="alert"> 
+    {{message}}
+    <button type="button" class= "btn-close" data-ba-dismiss="alert" aria-label="Close"></button>
+</div>
+
+{% endfor %}
+</div>

@@ -1,0 +1,172 @@
+
+{% extends "user/base.html" %}
+{% block body %}
+
+        <!-- ============================================================== -->
+        <!-- Start Page Content here -->
+        <!-- ============================================================== -->
+
+        <div class="content-page">
+            <div class="content">
+
+                <!-- Start Content-->
+                <div class="container-fluid">
+
+                    <!-- start page title -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="page-title-box">
+                                <h4 class="page-title">Welcome! </h4>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- end page title -->
+
+                    <div class="row">
+                        <div class="col-xl-3 col-sm-6">
+                            <div class="card widget-flat text-bg-pink">
+                                <div class="card-body">
+                                    <div class="float-end">
+                                        <i class="ri-eye-line widget-icon"></i>
+                                    </div>
+                                    <h6 class="text-uppercase mt-0" title="Customers">My Total Posts</h6>
+                                    <h2 class="my-2">{{user_posts.count}}</h2>
+                                </div>
+                            </div>
+                        </div> <!-- end col-->
+
+                        <div class="col-xl-3 col-sm-6">
+                            <div class="card widget-flat text-bg-purple">
+                                <div class="card-body">
+                                    <div class="float-end">
+                                        <i class="ri-wallet-2-line widget-icon"></i>
+                                    </div>
+                                    <h6 class="text-uppercase mt-0" title="Customers">Total Users</h6>
+                                    <h2 class="my-2">877</h2>
+                                </div>
+                            </div>
+                        </div> <!-- end col-->
+
+                        <div class="col-xl-3 col-sm-6">
+                            <div class="card widget-flat text-bg-info">
+                                <div class="card-body">
+                                    <div class="float-end">
+                                        <i class="ri-shopping-basket-line widget-icon"></i>
+                                    </div>
+                                    <h6 class="text-uppercase mt-0" title="Customers">Total Posts</h6>
+                                    <h2 class="my-2">{{totalposts}}</h2>
+                                </div>
+                            </div>
+                        </div> <!-- end col-->
+
+                        <div class="col-xl-3 col-sm-6">
+                            <div class="card widget-flat text-bg-primary">
+                                <div class="card-body">
+                                    <div class="float-end">
+                                        <i class="ri-group-2-line widget-icon"></i>
+                                    </div>
+                                    <h6 class="text-uppercase mt-0" title="Customers">Followers</h6>
+                                    <h2 class="my-2">63,154</h2>
+                                </div>
+                            </div>
+                        </div> <!-- end col-->
+                    </div>
+
+                </div>
+                <!-- container -->
+
+            </div>
+            <!-- content -->
+
+            <!-- Start Content-->
+            <div class="container-fluid">
+
+                <!-- start page title -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="page-title-box">
+                            <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a href="javascript: void(0);">Velonic</a></li>
+                                    <li class="breadcrumb-item"><a href="javascript: void(0);">Pages</a></li>
+                                    <li class="breadcrumb-item active">Contact List</li>
+                                </ol>
+                            </div>
+                            <h4 class="page-title">Contact List</h4>
+                        </div>
+                    </div>
+                </div>
+                <!-- end page title -->
+
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="input-group">
+                                    <input type="text" id="example-input1-group2" name="example-input1-group2" class="form-control" placeholder="Search">
+                                    <span class="input-group-append">
+                                        <button type="button" class="btn btn-primary rounded-start-0"><i class="ri-search-line fs-16"></i></button>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End row -->
+
+                  <div class="row">
+                    {% for post in user_posts  %}
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="d-flex align-items-start justify-content-between">
+                                    <div class="d-flex">
+                                        <a class="me-3" href="#">
+                                            <img class="avatar-md rounded-circle bx-s"
+                                                src="{{post.image.url}}" alt="">
+                                        </a>
+                                        <div class="info">
+                                            <h5 class="fs-16 my-1">{{post.title}}</h5>
+                                            <p class="text-muted fs-15 mb-0">By {{post.author}}</p>
+                                            <small class="text-muted ">{{post.category}}</small><br>
+                                            <small class="text-muted ">{{post.date_posted|date:"d,M , Y, f"}}</small>
+                                        </div>
+                                    </div>
+                                    <div class="">
+                                        <a href="{% url 'update_post' post.id %}" class="btn btn-success btn-sm me-1 tooltips" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Edit"> <i class="ri-pencil-fill"></i> </a>
+                                        
+                                        <form action="{% url 'delete_post' post.id %}" method="post" class="d-inline">
+                                            {% csrf_token %}    
+                                            <button type= "submit" class="btn btn-danger btn-sm tooltips" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Delete" onclick="return confirm('Are you SURE you want to delete this post?')">
+                                                <i class="ri-delete-bin-fill"></i> 
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+
+                                <hr>
+
+                                <p style= "min-height: 60px; max-height:100px">{{post.content|truncatechars:200}}</p>
+
+                                <div class= "text-end">
+                                    <a href="{% url  'single_post' post.id %}" class= "btn btn-primary btn-sm">Read More</a>
+                                </div>
+                            </div>
+                            <!-- card-body -->
+                        </div>
+                        <!-- card -->
+                    </div> <!-- end col -->
+                    {% endfor %}
+            </div> <!-- container -->
+
+
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- End Page content -->
+        <!-- ============================================================== -->
+
+    </div>
+    <!-- END wrapper -->
+
+    {% endblock body %}

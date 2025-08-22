@@ -1,0 +1,268 @@
+{% extends "blog/base.html" %}
+
+
+{% block body %}
+    <!-- SECTION -->
+    <div class="section">
+      <!-- container -->
+      <div class="container">
+        <!-- row -->
+        <div id="hot-post" class="row hot-post">
+          <div class="col-md-8 hot-post-left">
+            <!-- post -->
+            <div class="post post-thumb">
+              <a class="post-img" href="{% url 'single_post' last_post.id %}"
+                ><img style="height: 507px;" src="{{last_post.image.url}}" alt=""
+              /></a>
+              <div class="post-body">
+                <div class="post-category">
+                  <a href="category.html">{{last_post.category}}</a>
+                </div>
+                <h3 class="post-title title-lg">
+                  <a href="{% url 'single_post' last_post.id %}"
+                    >{{last_post.title}}</a
+                  >
+                </h3>
+                <ul class="post-meta">
+                  <li><a href="author.html">{{last_post.author}}</a></li>
+                  <li>{{last_post.date_posted|date:"d,M, Y, f"}}</li>
+                </ul>
+              </div>
+            </div>
+            <!-- /post -->
+          </div>
+
+
+          <div class="col-md-4 hot-post-right">
+            <!-- post -->
+             {% for post in posts %}
+             {% if forloop.counter == 2 %}
+
+            <div class="post post-thumb">
+              <a class="post-img" href="{% url 'single_post' post.id %}"
+                ><img style="height: 250.5px;" src="{{post.image.url}}" alt=""
+              /></a>
+              <div class="post-body">
+                <div class="post-category">
+                  <a href="category.html">{{post.category}}</a>
+                </div>
+                <h3 class="post-title">
+                  <a href="{% url 'single_post' post.id %}"
+                    >{{post.title}}</a
+                  >
+                </h3>
+                <ul class="post-meta">
+                  <li><a href="author.html">{{post.author}}</a></li>
+                  <li>{{post.date_posted|date:"d,M, Y, f"}}</li>
+                </ul>
+              </div>
+            </div>
+            {% endif %}
+            {% endfor %}
+            <!-- /post -->
+
+            <!-- post -->
+            <div class="post post-thumb">
+              <a class="post-img" href="{% url 'single_post' third_to_last.id %}"
+                ><img style="height: 250px;" src="{{third_to_last.image.url}}" alt=""
+              /></a>
+              <div class="post-body">
+                <div class="post-category">
+                  <a href="category.html">{{third_to_last.category}}</a>
+                  <a href="category.html">{{third_to_last.category}}</a>
+                </div>
+                <h3 class="post-title">
+                  <a href="{% url 'single_post' third_to_last.id %}"
+                    >{{third_to_last.title}}</a
+                  >
+                </h3>
+                <ul class="post-meta">
+                  <li><a href="author.html">{{third_to_last.author}}</a></li>
+                  <li>{{third_to_last.date_posted|date:"d,M, Y, f"}}</li>
+                </ul>
+              </div>
+            </div>
+            <!-- /post -->
+          </div>
+        </div>
+        <!-- /row -->
+      </div>
+      <!-- /container -->
+    </div>
+    <!-- /SECTION -->
+
+    <!-- SECTION -->
+    <div class="section">
+      <!-- container -->
+      <div class="container">
+        <!-- row -->
+        <div class="row">
+          <div class="col-md-8">
+            <!-- row -->
+            <div class="row">
+              <div class="col-md-12">
+                <div class="section-title">
+                  <h2 class="title">Recent posts</h2>
+                </div>
+              </div>
+              <!-- post -->
+               {% for post in posts %}
+              <div class="col-md-6">
+                <div class="post">
+                  <a class="post-img" href="{% url 'single_post' post.id %}"
+                    ><img style="height: 250px;" src="{{post.image.url}}" alt=""
+                  /></a>
+                  <div class="post-body">
+                    <div class="post-category">
+                      <a href="category.html">{{post.category}}</a>
+                    </div>
+                    <h3 class="post-title">
+                      <a href="{% url 'single_post' post.id %}"
+                        >{{post.title}}</a
+                      >
+                    </h3>
+                    <ul class="post-meta">
+                      <li><a href="author.html">{{post.author}}</a></li>
+                      <li>{{post.date_posted|date:'d,M , Y, f'}}</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              {% endfor %}
+              <!-- /post -->
+
+              
+              <div class="clearfix visible-md visible-lg"></div>
+
+              
+
+              
+            </div>
+            <!-- /row -->
+
+            <!-- row -->
+            <div class="row">
+              <div class="col-md-12">
+                <div class="section-title">
+                  <h2 class="title">Politics</h2>
+                </div>
+              </div>
+              <!-- post -->
+               {% for post in politics %}
+              <div class="col-md-4">
+                <div class="post post-sm">
+                  <a class="post-img" href="{% url 'single_post' post.id %}"
+                    ><img style="height: 153px;" src="{{post.image.url}}" alt=""
+                  /></a>
+                  <div class="post-body">
+                    <div class="post-category">
+                      <a href="category.html">{{post.category}}</a>
+                    </div>
+                    <h3 class="post-title title-sm">
+                      <a href="{% url 'single_post' post.id %}"
+                        >{{post.title}}</a</a
+                      >
+                    </h3>
+                    <ul class="post-meta">
+                      <li><a href="author.html">{{post.author}}</a></li>
+                      <li>{{post.date_posted|date:"d,M , Y, f"}}</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              {% endfor %}
+              <!-- /post -->
+            </div>
+            <!-- /row -->
+
+            <!-- row -->
+            <div class="row">
+              <div class="col-md-12">
+                <div class="section-title">
+                  <h2 class="title">Sports</h2>
+                </div>
+              </div>
+              <!-- post -->
+               {% for post in posts %}
+               {% if post.category.name == "sports" %}
+              <div class="col-md-4">
+                <div class="post post-sm">
+                  <a class="post-img" href="{% url 'single_post' post.id %}"
+                    ><img style="height: 153px;" src="{{post.image.url}}" alt=""
+                  /></a>
+                  <div class="post-body">
+                    <div class="post-category">
+                      <a href="category.html">{{post.category}}</a>
+                    </div>
+                    <h3 class="post-title title-sm">
+                      <a href="{% url 'single_post' post.id %}"
+                        >{{post.title}}</a</a
+                      >
+                    </h3>
+                    <ul class="post-meta">
+                      <li><a href="author.html">{{post.author}}</a></li>
+                      <li>{{post.date_posted|date:"d,M , Y, f"}}</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              {% endif %}
+              {% endfor %}
+              <!-- /post -->
+            </div>
+            <!-- /row -->
+
+            <!-- row -->
+            <div class="row">
+              <div class="col-md-12">
+                <div class="section-title">
+                  <h2 class="title">Lifestyle</h2>
+                </div>
+              </div>
+              <!-- post -->
+               {% for post in posts %}
+               {% if post.category.name == "lifestyle" %}
+              <div class="col-md-4">
+                <div class="post post-sm">
+                  <a class="post-img" href="{% url 'single_post' post.id %}"
+                    ><img style="height: 153px;" src="{{post.image.url}}" alt=""
+                  /></a>
+                  <div class="post-body">
+                    <div class="post-category">
+                      <a href="category.html">{{post.category}}</a>
+                    </div>
+                    <h3 class="post-title title-sm">
+                      <a href="{% url 'single_post' post.id %}"
+                        >{{post.title}}</a</a
+                      >
+                    </h3>
+                    <ul class="post-meta">
+                      <li><a href="author.html">{{post.author}}</a></li>
+                      <li>{{post.date_posted|date:"d,M , Y, f"}}</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              {% endif %}
+              {% endfor %}
+              <!-- /post -->
+
+              
+            </div>
+            <!-- /row -->
+          </div>
+          
+          {% include "blog/_category.html" %}
+
+
+
+        </div>
+        <!-- /row -->
+      </div>
+      <!-- /container -->
+    </div>
+    <!-- /SECTION -->
+{% endblock body %}
+    
